@@ -1,0 +1,197 @@
+///PRECONDITIONS
+
+### Precondition: Log in by admin
+POST http://localhost:4111/api/v1/auth/login
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### Precondition: Create user1 by Admin
+POST http://localhost:4111/api/v1/admin/users
+{
+  "username": "Hello User",
+  "password": "User1234#",
+  "role": "USER"
+}
+### Precondition: Create user2 by Admin
+POST http://localhost:4111/api/v1/admin/users
+{
+  "username": "User user",
+  "password": "User1234#",
+  "role": "USER"
+}
+
+### Precondition: Create account1 by user1
+POST http://localhost:4111/api/v1/accounts
+{
+}
+### Precondition: Create account2 by user1
+POST http://localhost:4111/api/v1/accounts
+{
+}
+### Precondition: Create account3 by user2
+POST http://localhost:4111/api/v1/accounts
+{
+}
+
+///MONEY DEPOSIT
+
+### Positive test: Money deposit
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 100
+}
+### Positive test: Money deposit of 5000
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 5000
+}
+### Positive test: Money deposit of 1
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 1
+}
+
+
+### Negative test: Money deposit of 0
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 0
+}
+### Negative test: Money deposit of -1
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": -1
+}
+### Negative test: Money deposit of 5001
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 5001
+}
+### Negative test: Money deposit to unfamiliar account
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 3,
+  "balance": 100
+}
+### Negative test: Money deposit to non-existent account account
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 4,
+  "balance": 100
+}
+
+/// MONEY TRANSFER
+
+
+### Positive test: Money transfer to own account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 50
+}
+### Positive test: Money transfer of 1 to own account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 1
+}
+### Positive test: Money transfer of 10000 to own account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 10000
+}
+### Positive test: Money transfer of 10000 to unfamiliar account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 3,
+  "amount": 10000
+}
+
+
+### Negative test: Money transfer of 10001
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 10001
+}
+### Negative test: Money transfer of 0
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 0
+}
+### Negative test: Money transfer of 10000 when balance is less
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 10000
+}
+### Positive test: Money transfer of 10000 to non-existent account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 10000
+}
+
+
+/// USER RENAME
+
+### Positive test: User rename
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "User Hello"
+}
+### Positive test: User rename with 2 words by 1 letter with space
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "a a"
+}
+
+
+### Negative test: User rename with 1 letter
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "a"
+}
+### Negative test: User rename with blank name
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : ""
+}
+### Negative test: User rename with digits and letters in one word
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "user1234 user"
+}
+### Negative test: User rename with digits and letters
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "123 user"
+}
+### Negative test: User rename with special characters
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "User us#er"
+}
+### Negative test: User rename with no space
+PUT http://localhost:4111/api/v1/customer/profile
+{
+"name" : "helloUser"
+}
