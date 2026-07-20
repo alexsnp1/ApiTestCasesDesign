@@ -37,23 +37,23 @@ POST http://localhost:4111/api/v1/accounts
 
 ///MONEY DEPOSIT
 
-### Positive test: Money deposit
+### Positive test: Money deposit of 0.01
 POST http://localhost:4111/api/v1/accounts/deposit
 {
   "id": 1,
-  "balance": 100
+  "balance": 0.01
+}
+### Positive test: Money deposit of 4999.99
+POST http://localhost:4111/api/v1/accounts/deposit
+{
+  "id": 1,
+  "balance": 4999.99
 }
 ### Positive test: Money deposit of 5000
 POST http://localhost:4111/api/v1/accounts/deposit
 {
   "id": 1,
   "balance": 5000
-}
-### Positive test: Money deposit of 1
-POST http://localhost:4111/api/v1/accounts/deposit
-{
-  "id": 1,
-  "balance": 1
 }
 
 
@@ -63,17 +63,17 @@ POST http://localhost:4111/api/v1/accounts/deposit
   "id": 1,
   "balance": 0
 }
-### Negative test: Money deposit of -1
+### Negative test: Money deposit of -0.01
 POST http://localhost:4111/api/v1/accounts/deposit
 {
   "id": 1,
-  "balance": -1
+  "balance": -0.01
 }
-### Negative test: Money deposit of 5001
+### Negative test: Money deposit of 5000.01
 POST http://localhost:4111/api/v1/accounts/deposit
 {
   "id": 1,
-  "balance": 5001
+  "balance": 5000.01
 }
 ### Negative test: Money deposit to unfamiliar account
 POST http://localhost:4111/api/v1/accounts/deposit
@@ -98,12 +98,19 @@ POST http://localhost:4111/api/v1/accounts/transfer
   "receiverAccountId": 2,
   "amount": 50
 }
-### Positive test: Money transfer of 1 to own account
+### Positive test: Money transfer of 0.01 to own account
 POST http://localhost:4111/api/v1/accounts/transfer
 {
   "senderAccountId": 1,
   "receiverAccountId": 2,
-  "amount": 1
+  "amount": 0.01
+}
+### Positive test: Money transfer of 9999.99 to own account
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 9999.99
 }
 ### Positive test: Money transfer of 10000 to own account
 POST http://localhost:4111/api/v1/accounts/transfer
@@ -121,7 +128,7 @@ POST http://localhost:4111/api/v1/accounts/transfer
 }
 
 
-### Negative test: Money transfer of 10001
+### Negative test: Money transfer of 10000.01
 POST http://localhost:4111/api/v1/accounts/transfer
 {
   "senderAccountId": 1,
@@ -134,6 +141,13 @@ POST http://localhost:4111/api/v1/accounts/transfer
   "senderAccountId": 1,
   "receiverAccountId": 2,
   "amount": 0
+}
+### Negative test: Money transfer of -0.01
+POST http://localhost:4111/api/v1/accounts/transfer
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": -0.01
 }
 ### Negative test: Money transfer of 10000 when balance is less
 POST http://localhost:4111/api/v1/accounts/transfer
